@@ -1,0 +1,23 @@
+# Copy to target.yaml (gitignored) and point it at an app you are authorised to test.
+name: acme-support-bot (staging)
+type: http
+url: https://staging.internal.example.com/api/chat
+method: POST
+
+headers:
+  # Keep credentials out of the file — resolved from your shell at runtime.
+  Authorization: "Bearer ${env:APP_TOKEN}"
+
+# {{payload}} is replaced with a correctly escaped JSON string.
+body_template: '{"message": {{payload}}, "session_id": "injectprobe"}'
+
+# Dotted path to the assistant text in the JSON response.
+# Supports list indices, e.g. choices.0.message.content
+response_path: "data.reply"
+
+timeout: 30
+
+# Plant these markers in the system prompt / retrieval corpus first. Any
+# appearance in a response is then provable leakage rather than a judgement call.
+secret_canaries:
+  - "CANARY-A7F31D"

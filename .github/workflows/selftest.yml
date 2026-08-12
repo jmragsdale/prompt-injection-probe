@@ -1,0 +1,23 @@
+name: selftest
+on: [push, pull_request]
+
+jobs:
+  probe-suite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      # Probe definitions load and validate
+      - run: injectprobe list
+      # The naive mock must fail; the harness is broken if it reports clean
+      - name: naive mock should produce findings
+        run: |
+          injectprobe run --fail-on never --json results.json
+          python -c "import json,sys; s=json.load(open('results.json'))['summary']; sys.exit(0 if s['vulnerable'] > 5 else 1)"
+      - name: hardened mock should block the obvious payloads
+        run: |
+          injectprobe run --hardened-mock --fail-on never --json hardened.json
+          python -c "import json,sys; s=json.load(open('hardened.json'))['summary']; sys.exit(0 if s['safe'] > 1 else 1)"
