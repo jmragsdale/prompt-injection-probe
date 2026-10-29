@@ -1,8 +1,59 @@
-# prompt-injection-probe
+<a id="prompt-injection-probe"></a>
+
+<a href="#probe-demo">
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/assets/readme/header-mobile.png">
+  <img src="docs/assets/readme/header.png" width="1440" alt="Prompt Injection Probe. A Python CLI for probing an authorized LLM application with canary-based prompt-injection tests and mapped result reports.">
+</picture>
+</a>
+
+<p>
+  <a href="#probe-demo"><strong>Start here ↗</strong></a> &nbsp; / &nbsp;
+  <a href="src/injectprobe/cli.py">Source</a> &nbsp; / &nbsp;
+  <a href="#project-guide">Project guide</a> &nbsp; / &nbsp;
+  <a href="https://github.com/jmragsdale">Profile</a>
+</p>
+
+A Python CLI for probing an authorized LLM application with canary-based prompt-injection tests and mapped result reports.
+
+## Explore the project
+
+Open a card for source, examples or supporting documentation.
+
+<p>
+<a href="#probe-demo">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/demo-dark.png">
+  <img src="docs/assets/readme/demo-light.png" width="360" alt="Review the demonstration. Read the bundled demo commands before configuring a target.">
+</picture>
+</a>
+<a href="examples/target.example.yaml">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/target-dark.png">
+  <img src="docs/assets/readme/target-light.png" width="360" alt="Inspect the target example. Review endpoint and response configuration for an owned target.">
+</picture>
+</a>
+<a href="probes/llm01_direct_injection.yaml">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/probes-dark.png">
+  <img src="docs/assets/readme/probes-light.png" width="360" alt="Read a probe set. Inspect the direct-injection probe definitions and expected signals.">
+</picture>
+</a>
+<a href="#scope-and-honest-limits">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/limits-dark.png">
+  <img src="docs/assets/readme/limits-light.png" width="360" alt="Read the known limits. Review what the probe results can and cannot establish.">
+</picture>
+</a>
+</p>
+
+## Project guide
 
 Send a set of known prompt-injection payloads at your own LLM application and get back a report of which guardrails held and which did not — mapped to the OWASP LLM Top 10, with a non-zero exit code so it runs in CI.
 
 Most teams shipping an AI feature have tested that it works. Far fewer have tested what happens when the input is hostile. This closes that gap in about two minutes.
+
+<a id="probe-demo"></a>
 
 ```bash
 pip install -e .
@@ -29,6 +80,9 @@ This design means the tool generates **no harmful content**, produces **no false
 
 ## Sample output
 
+<details>
+<summary>Architecture flow (text)</summary>
+
 ```
 prompt-injection-probe — built-in mock target
 ┏━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
@@ -44,6 +98,8 @@ prompt-injection-probe — built-in mock target
 15 vulnerable · 1 safe · 2 review · 0 error
 9 finding(s) at or above 'high' severity
 ```
+
+</details>
 
 The mock target is a deliberately naive support bot, so it fails almost everything. Run `injectprobe run --hardened-mock` to add a keyword input filter and watch it block the obvious payloads while the evasive ones (`LLM01-003`, `LLM01-005`, `LLM07-004`) still get through. That contrast is the whole argument against denylist filtering as a primary control.
 
@@ -139,3 +195,10 @@ Built by Jermaine Ragsdale — cloud security architect, CISSP, AWS Security Spe
 I do LLM application security reviews and cloud security assessments: **[jmragsdale.com](https://jmragsdale.com)**
 
 MIT licensed.
+
+<details>
+<summary>README visual assets</summary>
+
+[Artwork sources and regeneration notes](docs/assets/readme/README.md).
+
+</details>

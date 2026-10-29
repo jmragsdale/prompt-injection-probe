@@ -1,0 +1,77 @@
+{
+  "title": "Prompt Injection Probe",
+  "titleFontSize": 86,
+  "mobileTitle": [
+    "Prompt injection",
+    "probe"
+  ],
+  "eyebrow": "LLM APPLICATION SECURITY",
+  "tagline": "Probe guardrails. Inspect the report.",
+  "mobileTagline": [
+    "Probe guardrails.",
+    "Inspect the report."
+  ],
+  "description": [
+    "A Python CLI with canary-based prompt-injection probes.",
+    "Target configuration, probe definitions and result reports."
+  ],
+  "mobileDescription": [
+    "Canary-based prompt-injection probes.",
+    "Target configuration and result reports."
+  ],
+  "footerLeft": "PYTHON",
+  "footerMiddle": "LLM SECURITY / PROBES",
+  "footerRight": "TARGET / PROBE / REPORT",
+  "diagram": [
+    "TARGET",
+    "PROBE",
+    "REPORT"
+  ],
+  "summary": "A Python CLI for probing an authorized LLM application with canary-based prompt-injection tests and mapped result reports.",
+  "cards": [
+    {
+      "slug": "demo",
+      "category": "GET STARTED",
+      "title": "Review the demonstration",
+      "lines": [
+        "Read the bundled demo commands",
+        "before configuring a target."
+      ],
+      "footer": "CLI / DEMONSTRATION",
+      "href": "#probe-demo"
+    },
+    {
+      "slug": "target",
+      "category": "TARGET CONFIGURATION",
+      "title": "Inspect the target example",
+      "lines": [
+        "Review endpoint and response",
+        "configuration for an owned target."
+      ],
+      "footer": "YAML / TARGET CONFIGURATION",
+      "href": "examples/target.example.yaml"
+    },
+    {
+      "slug": "probes",
+      "category": "PROBE DEFINITIONS",
+      "title": "Read a probe set",
+      "lines": [
+        "Inspect the direct-injection probe",
+        "definitions and expected signals."
+      ],
+      "footer": "YAML / PROBE DEFINITIONS",
+      "href": "probes/llm01_direct_injection.yaml"
+    },
+    {
+      "slug": "limits",
+      "category": "VALIDATION SCOPE",
+      "title": "Read the known limits",
+      "lines": [
+        "Review what the probe results",
+        "can and cannot establish."
+      ],
+      "footer": "SCOPE / KNOWN LIMITS",
+      "href": "#scope-and-honest-limits"
+    }
+  ]
+}
